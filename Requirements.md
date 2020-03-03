@@ -2,15 +2,15 @@
 
 * Deployment server
 * Bot que use información de internet
-	* * Examenes: Modificar url/a mano
-	* * Calendario académico: A mano
-	* * Horario: A mano	
-	* * Menú del comedor: 
-        * * * usar api https://github.com/alejandrocq/ComedoresUGRbot
-	* * * capturas= https://github.com/miyakogi/pyppeteer
-	* * * convertir tabla para mostrar en telegram: 
-	* * * * https://pypi.org/project/terminaltables/
-	* * * * https://stackoverflow.com/questions/6325216/parse-html-table-to-python-list
+	*  Examenes: Modificar url/a mano
+	*  Calendario académico: A mano
+	*  Horario: A mano	
+	*  Menú d*el comedor: 
+        *   usar api https://github.com/alejandrocq/ComedoresUGRbot
+	*   capturas= https://github.com/miyakogi/pyppeteer
+	*   convertir tabla para mostrar en telegram: 
+	*  https://pypi.org/project/terminaltables/
+	*   https://stackoverflow.com/questions/6325216/parse-html-table-to-python-list
 	* Horario de servicios:
 		* A mano
 	* Guías docentes: 
