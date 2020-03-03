@@ -5,7 +5,7 @@
 	*  Examenes: Modificar url/a mano
 	*  Calendario académico: A mano
 	*  Horario: A mano	
-	*  Menú d*el comedor: 
+	*  Menú del comedor: 
         *   usar api https://github.com/alejandrocq/ComedoresUGRbot
 	*   capturas= https://github.com/miyakogi/pyppeteer
 	*   convertir tabla para mostrar en telegram: 
