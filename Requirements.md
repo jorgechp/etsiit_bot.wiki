@@ -21,9 +21,3 @@
             -   UGR news
             -   Canteen menu weekly subscription
             -   OSL news
-    - Tools & resources
-        -   Checkout API https://github.com/alejandrocq/ComedoresUGRbot
-        -   Screenshoots https://github.com/miyakogi/pyppeteer
-        -   Create a table from lists in python https://pypi.org/project/terminaltables/
-        -   Create lists in python from html table https://stackoverflow.com/questions/6325216/parse-html-table-to-python-list\
-		
