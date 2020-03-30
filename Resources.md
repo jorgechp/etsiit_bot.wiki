@@ -9,13 +9,12 @@ APIs:
   
 RSSs:
 
-- [ETSIIT](https://etsiit.ugr.es/pages/tablon/*/rss):
+- [ETSIIT](https://etsiit.ugr.es/pages/tablon/*/rss)
+- [UGR](https://www.ugr.es/rss.xml)
 
 
 Python:
 
-- [Create python list from html table](https://stackoverflow.com/questions/6325216/parse-html-table-to-python-list\)
-
+- [Create python list from html table](https://stackoverflow.com/questions/6325216/parse-html-table-to-python-list)
 - [Create table form python lists](https://pypi.org/project/terminaltables/)
-
 - [Take screenshot with python](https://github.com/miyakogi/pyppeteer)
