@@ -16,8 +16,9 @@
         -   CIGES: login url
         -   Acceso identificado: login url
         -   Events and news subscriptions:
-            -   ETSIIT news and calendar - https://etsiit.ugr.es/pages/tablon/*/rss
-            -   DEIT news
-            -   UGR news
+            -   ETSIIT news and calendar - [RSS](https://etsiit.ugr.es/pages/tablon/*/rss)
+            -   DEIT news - [RSS](http://feeds.feedburner.com/Deiit)
+            -   AETSIT news - [RSS](https://aesit.es/rss)
+            -   UGR news - [RSS](https://www.ugr.es/rss.xml)
             -   Canteen menu weekly subscription
-            -   OSL news
+            -   OSL news - https://osl.ugr.es/feed/
