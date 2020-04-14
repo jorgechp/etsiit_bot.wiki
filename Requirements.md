@@ -21,4 +21,5 @@
             -   AETSIT news - [RSS](https://aesit.es/rss)
             -   UGR news - [RSS](https://www.ugr.es/rss.xml)
             -   Canteen menu weekly subscription
-            -   OSL news - https://osl.ugr.es/feed/
+            -   OSL news - [RSS](https://osl.ugr.es/feed/)
+            -   Meetup - [API](https://www.meetup.com/meetup_api/)
