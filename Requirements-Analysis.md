@@ -1,4 +1,4 @@
-# Requirements Modeling
+# Requirements Analysis
 
 -   Deployment server
 -   Bot that probides information about different areas
