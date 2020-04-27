@@ -1,4 +1,4 @@
-# Welcome to the etsiit_bot wiki!
+# Welcome to the ETSIIT-bot wiki!
 
 
 This wiki is intended to provide resources, help and some extended documentation for developers who want to collaborate with the project or fork the code into a new project.
