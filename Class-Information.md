@@ -1,60 +1,21 @@
-# Class information
+# Class diagram
 
-## Utils
+![DiagramaDeClases](https://user-images.githubusercontent.com/10894592/98603423-4d506600-22e2-11eb-9f76-c93480d4ea3c.png)
 
-Common objects used by several other classes.
+**Utils module**
 
+- Class Link: represents a web link. It has name and URL.
 
-### Link
+**Academic module**
 
-Represents links to different UGR services as CIGES, student portal...
+- FDP: contains information about the final degree projects of Computer Engineering and Telecommunications Engineering.
+- Internship: contains information about the internships for both Computer Engineering and Telecommunications Engineering degrees.
+- Teaching guides: contains the teaching guides of all the subjects.
 
-It contains information about the resource name and the url.
+**Services Module**
 
-### PDFLink
-
-This class will handle links to pdf files. Will have a link object and a path to the local downloaded pdf.
-
----
-
-## Service
-
-This package manages the different UGR services information, such as the necessary procedures to obtain it.
-
-### ServiceEvent
-
-Abstract class implemented by CanteenMenu and Event. This will have an abstract update method to retrieve information for each event. Also it has a schedule parameter to define the frequency of the update method.
-
-### CanteenMenu
-
-Will conain information about the canteen menu for each weekday.
-
-### Event (i.e.:meetup)
-
-Will contain the prefered group events.
-
-### CIGES
-
-Will contain a quick link to the CIGES webpage.
-
-### StudentPortal
-
-Will contain a quick link to the student portal webpage.
-
----
-
-## Academic
-
-Will retrieve information periodically to stay updated about academic stuf.
-
-### Interships
-
-Link to the web where you can fin dinformation about the matter.
-
-### TeachingGuide
-
-Will contain a PDFLink with each subject information.
-
-### FinalDegreeProject
-
-Will have a concoction of Links and PFDLinks of the final degree project.
+- CIGES and Student Portal: links to the respective web pages.
+- ServiceEvent: this class implements the logic to schedule an update function to gather information about some event.
+  - RSSEvent: is a ServiceEvent subscribed to a RSS feed.
+  - MeetupEvent: is a ServiceEvent subscribed to a MeetUp group.
+  - CanteenMenuEvent: is a ServiceEvent subscribed to the CanteenMenu. It handles the download and parse of the weekly canteen menus.
