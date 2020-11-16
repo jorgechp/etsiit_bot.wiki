@@ -1,6 +1,6 @@
 # Class diagram
 
-![DiagramaDeClases](https://user-images.githubusercontent.com/10894592/98603423-4d506600-22e2-11eb-9f76-c93480d4ea3c.png)
+![DiagramaDeClases](https://user-images.githubusercontent.com/10894592/99318104-64093680-2867-11eb-9cf9-5170c2878229.png)
 
 **Utils module**
 
