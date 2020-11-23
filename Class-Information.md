@@ -8,9 +8,7 @@
 
 **Academic module**
 
-- FDP: contains information about the final degree projects of Computer Engineering and Telecommunications Engineering.
-- Internship: contains information about the internships for both Computer Engineering and Telecommunications Engineering degrees.
-- Teaching guides: contains the teaching guides of all the subjects.
+- AcademicInfo: contains information about a specific degree (final degree project, interships, teaching guides...)
 
 **Services Module**
 
