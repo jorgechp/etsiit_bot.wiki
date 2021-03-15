@@ -1,0 +1,174 @@
+@startuml etsiit_bot_class_diagram
+
+together {
+
+    package Utils {
+
+        class Link{
+            + name: str
+            + url: str
+
+            + Link(name: str, url: str): Link
+            + to_string(): str
+            + to_markdown(): str
+        }
+
+        class DBAPIRequests {
+            - request_data(route: str, method: str): Dict[str, Any]
+            + add_user(user_id: int): bool
+            + delete_user(user_id: int): bool
+            + is_user_active(user_id: int): bool
+            + set_user_active(user_id: int, active: bool): bool
+            + is_user_subscribed_canteen_menu(user_id: int): bool
+            + set_user_subscribed_canteen_menu(user_id: int, subscribed: bool): bool
+            + get_user_meetups(user_id: int): List[str]
+            + subscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + unsubscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + get_user_rss(user_id: int): List[str]
+            + subscribe_user_rss(user_id: int, rss: str): bool
+            + unsubscribe_user_rss(user_id: int, rss: str): bool
+        }
+        note left of DBAPIRequests: Module with util functions to\ncommunicate with the\ndatabase microservice
+
+    }
+
+    package Academic {
+
+        class AcademicInfo{
+            - teaching_guides: Dict[str, Link]
+            - degree: str
+
+            + AcademicInfo(degree: str): AcademicInfo
+            + add_teaching_guide(teaching_guide: Link): void
+        }
+        AcademicInfo o-- Link: final_degree_project
+        AcademicInfo o-- Link: intership
+
+    }
+
+    package Services {
+
+        package ciges <<Rectangle>> {
+        }
+        ciges o-- Link
+
+        package student_portal <<Rectangle>> {
+        }
+        student_portal o-- Link
+
+        abstract class Service {
+            - delta: float
+            - stop_schedule: bool
+            - last_update: datatime
+
+            + ServiceEvent(delta: float): ServiceEvent
+            + {abstract} add_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + {abstract} del_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + {abstract} perform_job(): bool
+        }
+
+        class CanteenMenuService extends Service {
+            + CanteenMenuService(): CanteenMenuService
+            + add_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + del_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + perform_job(): bool
+            + get_day(day_of_week: str): void
+            - download_week(): void
+        }
+        CanteenMenuService o-- Link: upstream_url
+
+        class MeetUpService extends Service {
+            + MeetUpService(): MeetUpService
+            + add_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + del_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + perform_job(): bool
+        }
+
+        class RSSService extends Service {
+            + RSSService(): RSSService
+            + add_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + del_subscriber(user_id: int, **kwargs: Dict[str, Any]): bool
+            + perform_job(): bool
+        }
+        RSSService o-- Link: rss_upstream
+
+    }
+
+    package DB <<Database>> {
+
+        class DBModel {
+        }
+
+        class Users extends DBModel {
+            + id: int
+            + sub_canteen_menu: bool
+            + active: bool
+        }
+
+        class MeetUp extends DBModel {
+            + id: int
+            + user_id: int
+            + group_name: str
+        }
+
+        class MeetUpUpdates extends DBModel {
+            + id: int
+            + group_name: str
+            + last_update: datetime
+        }
+
+        class RSS extends DBModel {
+            + id: int
+            + user_id: int
+            + name: str
+            + url: str
+        }
+
+        class RSSUpdates extends DBModel {
+            + id: int
+            + name: str
+            + last_update: datetime
+        }
+
+        class DBManager {
+            + DBManager(database: DBModel): DBManager
+            + open(): void
+            + close(): void
+            + add_user(user_id: int): bool
+            + delete_user(user_id: int): bool
+            + is_user_active(user_id: int): bool
+            + set_user_active(user_id: int, active: bool): bool
+            + is_user_subscribed_canteen_menu(user_id: int): bool
+            + set_user_subscribed_canteen_menu(user_id: int, subscribed: bool): bool
+            + get_user_meetups(user_id: int): List[str]
+            + subscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + unsubscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + get_user_rss(user_id: int): List[str]
+            + subscribe_user_rss(user_id: int, rss: str): bool
+            + unsubscribe_user_rss(user_id: int, rss: str): bool
+        }
+        DBManager o-- DBModel: - database
+        DBManager <.. DBAPI: uses
+
+        class DBAPI {
+            + add_user(user_id: int): bool
+            + delete_user(user_id: int): bool
+            + is_user_active(user_id: int): bool
+            + set_user_active(user_id: int, active: bool): bool
+            + is_user_subscribed_canteen_menu(user_id: int): bool
+            + set_user_subscribed_canteen_menu(user_id: int, subscribed: bool): bool
+            + get_user_meetups(user_id: int): List[str]
+            + subscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + unsubscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + get_user_rss(user_id: int): List[str]
+            + subscribe_user_rss(user_id: int, rss: str): bool
+            + unsubscribe_user_rss(user_id: int, rss: str): bool
+        }
+        DBAPI .. DBAPIRequests: REST
+        note bottom of DBAPI: REST API
+
+    }
+
+}
+
+@enduml
