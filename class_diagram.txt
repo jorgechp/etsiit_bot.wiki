@@ -96,8 +96,7 @@ together {
 
     package DB <<Database>> {
 
-        class DBModel {
-        }
+        class DBModel {}
 
         class Users extends DBModel {
             + id: int
@@ -106,28 +105,24 @@ together {
         }
 
         class MeetUp extends DBModel {
-            + id: int
-            + user_id: int
-            + group_name: str
-        }
-
-        class MeetUpUpdates extends DBModel {
-            + id: int
             + group_name: str
             + last_update: datetime
+        }
+
+        class MeetUpUser extends DBModel {
+            + group_name: str
+            + user_id: int
         }
 
         class RSS extends DBModel {
-            + id: int
-            + user_id: int
             + name: str
             + url: str
+            + last_update: datetime
         }
 
-        class RSSUpdates extends DBModel {
-            + id: int
+        class RSSUser extends DBModel {
             + name: str
-            + last_update: datetime
+            + user_id: int
         }
 
         class DBManager {

@@ -1,6 +1,6 @@
 # Class diagram
 
-![DiagramaDeClases](etsiit_bot_class_diagram.png)
+![DiagramaDeClases](./etsiit_bot_class_diagram.png)
 
 **Utils module**
 
