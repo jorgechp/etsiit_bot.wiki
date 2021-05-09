@@ -22,8 +22,8 @@ together {
             + is_user_subscribed_canteen_menu(user_id: int): bool
             + set_user_subscribed_canteen_menu(user_id: int, subscribed: bool): bool
             + get_user_meetups(user_id: int): List[str]
-            + subscribe_user_meetup(user_id: int, meetup_group: str): bool
-            + unsubscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + subscribe_user_meetup(user_id: int, group_name: str): bool
+            + unsubscribe_user_meetup(user_id: int, group_name: str): bool
             + get_user_rss(user_id: int): List[str]
             + subscribe_user_rss(user_id: int, rss: str): bool
             + unsubscribe_user_rss(user_id: int, rss: str): bool
@@ -136,11 +136,13 @@ together {
             + is_user_subscribed_canteen_menu(user_id: int): bool
             + set_user_subscribed_canteen_menu(user_id: int, subscribed: bool): bool
             + get_user_meetups(user_id: int): List[str]
-            + subscribe_user_meetup(user_id: int, meetup_group: str): bool
-            + unsubscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + subscribe_user_meetup(user_id: int, group_name: str): bool
+            + unsubscribe_user_meetup(user_id: int, group_name: str): bool
+            + get_meetup_users(group_name: str): List[int]
             + get_user_rss(user_id: int): List[str]
             + subscribe_user_rss(user_id: int, rss: str): bool
             + unsubscribe_user_rss(user_id: int, rss: str): bool
+            + get_rss_users(rss: str): List[int]
         }
         DBManager o-- DBModel: - database
         DBManager <.. DBAPI: uses
@@ -153,11 +155,13 @@ together {
             + is_user_subscribed_canteen_menu(user_id: int): bool
             + set_user_subscribed_canteen_menu(user_id: int, subscribed: bool): bool
             + get_user_meetups(user_id: int): List[str]
-            + subscribe_user_meetup(user_id: int, meetup_group: str): bool
-            + unsubscribe_user_meetup(user_id: int, meetup_group: str): bool
+            + subscribe_user_meetup(user_id: int, group_name: str): bool
+            + unsubscribe_user_meetup(user_id: int, group_name: str): bool
+            + get_meetup_users(group_name: str): List[int]
             + get_user_rss(user_id: int): List[str]
             + subscribe_user_rss(user_id: int, rss: str): bool
             + unsubscribe_user_rss(user_id: int, rss: str): bool
+            + get_rss_users(rss: str): List[int]
         }
         DBAPI .. DBAPIRequests: REST
         note bottom of DBAPI: REST API
