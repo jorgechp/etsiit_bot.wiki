@@ -24,9 +24,12 @@ together {
             + get_user_meetups(user_id: int): List[str]
             + subscribe_user_meetup(user_id: int, group_name: str): bool
             + unsubscribe_user_meetup(user_id: int, group_name: str): bool
+            + get_meetup_users(group_name: str): List[int]
             + get_user_rss(user_id: int): List[str]
-            + subscribe_user_rss(user_id: int, rss: str): bool
-            + unsubscribe_user_rss(user_id: int, rss: str): bool
+            + subscribe_user_rss(user_id: int, name: str, url: str): bool
+            + unsubscribe_user_rss(user_id: int, name: str, url: str): bool
+            + get_rss_users(name: str): List[int]
+
         }
         note left of DBAPIRequests: Module with util functions to\ncommunicate with the\ndatabase microservice
 
@@ -140,9 +143,9 @@ together {
             + unsubscribe_user_meetup(user_id: int, group_name: str): bool
             + get_meetup_users(group_name: str): List[int]
             + get_user_rss(user_id: int): List[str]
-            + subscribe_user_rss(user_id: int, rss: str): bool
-            + unsubscribe_user_rss(user_id: int, rss: str): bool
-            + get_rss_users(rss: str): List[int]
+            + subscribe_user_rss(user_id: int, name: str, url: str): bool
+            + unsubscribe_user_rss(user_id: int, name: str, url: str): bool
+            + get_rss_users(name: str): List[int]
         }
         DBManager o-- DBModel: - database
         DBManager <.. DBAPI: uses
@@ -159,9 +162,9 @@ together {
             + unsubscribe_user_meetup(user_id: int, group_name: str): bool
             + get_meetup_users(group_name: str): List[int]
             + get_user_rss(user_id: int): List[str]
-            + subscribe_user_rss(user_id: int, rss: str): bool
-            + unsubscribe_user_rss(user_id: int, rss: str): bool
-            + get_rss_users(rss: str): List[int]
+            + subscribe_user_rss(user_id: int, name: str, url: str): bool
+            + unsubscribe_user_rss(user_id: int, name: str, url: str): bool
+            + get_rss_users(name: str): List[int]
         }
         DBAPI .. DBAPIRequests: REST
         note bottom of DBAPI: REST API
